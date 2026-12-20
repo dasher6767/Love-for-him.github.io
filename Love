@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise For You ❤️</title>
+<style>
+body {
+  background: linear-gradient(135deg,#ffe0ed,#ffc1dc);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px 15px;
+  color: #d63384;
+}
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 30px 20px;
+  max-width: 400px;
+  margin: 35px auto;
+  box-shadow: 0 8px 25px #e88ab055;
+}
+h1 { color: #ec4899; }
+#heart {
+  font-size: 100px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform .1s;
+}
+#heart:active { transform: scale(.8); }
+#message {
+  display: none;
+  font-size: 20px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+#progress {
+  font-size: 25px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>A Little Challenge For You 💗</h1>
+  <p>Tap the heart 100 times to unlock a special message!</p>
+
+  <div id="progress">0 / 100</div>
+  <button id="heart" onclick="tapHeart()">❤️</button>
+  <p id="hint">Keep tapping, beautiful! 💕</p>
+
+  <div id="message">
+    <h1>❤️ I LOVE YOU ❤️</h1>
+    hey I just wanted to say I love you so much<3 and I hope to see you one day irl I love you so much
+
+    From,
+    Dasher ❤️
+  </div>
+</div>
+
+<script>
+let count = 0;
+
+function tapHeart() {
+  if (count >= 100) return;
+
+  count++;
+  document.getElementById("progress").textContent =
+    count + " / 100";
+
+  if (count === 100) {
+    document.getElementById("heart").style.display = "none";
+    document.getElementById("hint").style.display = "none";
+    document.getElementById("message").style.display = "block";
+  }
+}
+</script>
+</body>
+</html>
